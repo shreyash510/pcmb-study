@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>What energy is, and how it changes form</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#212121);--ink:light-dark(#0d0d0d,#ececec);--alt:light-dark(#5d5d5d,#b4b4b4);--line:light-dark(#e5e5e5,#3a3a3a);--soft:light-dark(#f7f7f7,#2a2a2a);--blue:light-dark(#0f62fe,#78a9ff);--on:light-dark(#fff,#0b1a3a);--amber:light-dark(#b8640a,#f1a33a);--red:light-dark(#da1e28,#ff8389);--green:light-dark(#198038,#42be65);--purple:light-dark(#8a3ffc,#be95ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 ui-sans-serif,system-ui,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:800px;margin:auto;padding:28px 20px 72px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+h2{font-size:21px;line-height:1.3;margin:44px 0 10px;scroll-margin-top:12px}
+h4{font-size:16px;margin:24px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:24px}li{margin:4px 0}
+a{color:var(--blue)}
+.lead{color:var(--alt);font-size:17px}
+.callout{margin:18px 0;padding:12px 16px;border-radius:10px;border-left:4px solid var(--blue);background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.callout.warn{border-left-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.card{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.card b{display:block;margin-bottom:4px}.card p{margin:0;color:var(--alt);font-size:15px}
+.card.blue{border-color:color-mix(in srgb,var(--blue) 50%,transparent)}.card.amber{border-color:color-mix(in srgb,var(--amber) 60%,transparent)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:18px 0}
+.steps>li{counter-increment:s;position:relative;margin:0 0 0 15px;padding:2px 0 14px 30px;border-left:2px solid var(--line)}
+.steps>li:last-child{border-left-color:transparent;padding-bottom:0}
+.steps>li::before{content:counter(s);position:absolute;left:-16px;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:var(--on);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.demo{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+.demo svg{display:block;width:100%;height:auto;max-height:420px}
+svg text{fill:var(--ink);font:600 15px ui-sans-serif,system-ui,sans-serif}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px}
+.ctl label{display:flex;align-items:center;gap:10px;font-weight:600}
+input[type=range]{width:min(220px,55vw);accent-color:var(--blue)}
+button{font:inherit;font-weight:600;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--blue);color:var(--on);border-color:transparent}
+button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.out{margin:12px 0 0;font-weight:600;min-height:1.6em}
+.bars{display:grid;grid-template-columns:150px 1fr 70px;gap:6px 12px;align-items:center;margin-top:14px;font-size:15px}
+.bars i{display:block;height:18px;border-radius:6px;background:var(--line);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;border-radius:6px}
+.bars span{text-align:right;font-variant-numeric:tabular-nums}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:520px;margin-top:12px}
+.grid100 i{aspect-ratio:1;border-radius:3px;background:var(--line);transition:background .25s}
+.key{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--alt)}
+.key b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-size:13px;color:var(--alt)}
+.toc{columns:2 220px;padding-left:22px}
+</style></head><body><main>
+
+<h1>What energy is, and how it changes form</h1>
+<p class="lead">Energy is behind every change you see: a ball rolling, food cooking, a phone lighting up. This page shows what it is, its forms, and the one rule it always follows.</p>
+
+<div class="callout"><b>In one line.</b> Energy is what lets something make a change. It is never made and never lost. It only <b>changes form</b> or <b>moves</b> from one thing to another.</div>
+
+<h4>On this page</h4>
+<ol class="toc">
+<li><a href="#s1">What energy is</a></li>
+<li><a href="#s2">How energy is measured</a></li>
+<li><a href="#s3">The forms of energy</a></li>
+<li><a href="#s4">The big rule</a></li>
+<li><a href="#s5">Watch it change: the ramp</a></li>
+<li><a href="#s6">Energy chains</a></li>
+<li><a href="#s7">Wasted energy and efficiency</a></li>
+<li><a href="#s8">Power: how fast energy is used</a></li>
+<li><a href="#s9">Where all energy ends up</a></li>
+</ol>
+
+<h2 id="s1">1 — What energy is</h2>
+<ul>
+<li>Energy is the <b>ability to make a change</b>: to move something, warm it, light it or make a sound.</li>
+<li>You cannot hold energy in your hand. You only see what it does.</li>
+<li>Anything that moves, is hot, is high up, or can burn has energy.</li>
+</ul>
+
+<h2 id="s2">2 — How energy is measured</h2>
+<ul>
+<li>Energy is measured in <b>joules</b> (J), named after James Joule.</li>
+<li>Food labels use <b>kilocalories</b> (kcal). 1 kcal = 4,184 J.</li>
+</ul>
+<div class="cards">
+<div class="card"><b>1 J</b><p>Lifting an apple (100 g) up by 1 metre.</p></div>
+<div class="card"><b>About 55,000 J</b><p>A full phone battery.</p></div>
+<div class="card"><b>About 400,000 J</b><p>One banana (about 100 kcal).</p></div>
+<div class="card amber"><b>About 8,400,000 J</b><p>The food an adult eats in a day (about 2,000 kcal).</p></div>
+</div>
+
+<h2 id="s3">3 — The forms of energy</h2>
+<p>Energy is either <b>moving</b> (doing something now) or <b>stored</b> (waiting to be used).</p>
+<div class="cards">
+<div class="card blue"><b>Movement (kinetic)</b><p>Anything moving. Faster and heavier means more.</p></div>
+<div class="card blue"><b>Heat (thermal)</b><p>Atoms shaking. Hotter means faster shaking.</p></div>
+<div class="card blue"><b>Electrical</b><p>Electrons pushed along a wire.</p></div>
+<div class="card blue"><b>Light</b><p>From the Sun, a lamp, a screen. Moves very fast.</p></div>
+<div class="card blue"><b>Sound</b><p>Air pushed back and forth in waves.</p></div>
+<div class="card amber"><b>Height (gravity store)</b><p>Something high up. It can fall.</p></div>
+<div class="card amber"><b>Chemical</b><p>Stored in how atoms are joined: food, fuel, batteries.</p></div>
+<div class="card amber"><b>Stretch (elastic)</b><p>A stretched rubber band or a squashed spring.</p></div>
+<div class="card amber"><b>Nuclear</b><p>Stored inside the nucleus. It powers the Sun.</p></div>
+</div>
+<p>Blue cards are moving energy. Amber cards are stored energy.</p>
+
+<h2 id="s4">4 — The big rule</h2>
+<div class="callout warn"><b>Energy is never made and never destroyed.</b> The total stays the same. When it seems to "run out", it has only changed into a form we cannot use, usually heat.</div>
+<ul>
+<li>This rule has never been broken in any test. Scientists call it the <b>conservation of energy</b>.</li>
+<li>So a power station does not make energy. It changes energy from fuel, wind or water into electrical energy.</li>
+</ul>
+
+<h2 id="s5">5 — Watch it change: the ramp</h2>
+<p>A 1 kg ball rolls on a smooth ramp. Watch the bars. The <b>total</b> never changes, even when the ball stops.</p>
+<div class="demo">
+<svg id="ramp" viewBox="0 0 700 330" role="img" aria-label="A ball rolls down and up a U-shaped ramp"></svg>
+<div class="ctl">
+<button id="go" class="main" type="button">Let it go</button>
+<label for="hs">Start height <input id="hs" type="range" min="0.3" max="1" step="0.05" value="1"></label>
+<label for="fr">Rubbing (friction) <input id="fr" type="range" min="0" max="3" step="0.5" value="0.5"></label>
+</div>
+<div class="bars" aria-live="off">
+<b>Height energy</b><i><b id="bh" style="background:var(--amber)"></b></i><span id="vh"></span>
+<b>Movement energy</b><i><b id="bk" style="background:var(--blue)"></b></i><span id="vk"></span>
+<b>Heat</b><i><b id="bq" style="background:var(--red)"></b></i><span id="vq"></span>
+<b>Total</b><i><b id="bt" style="background:var(--green)"></b></i><span id="vt"></span>
+</div>
+<p class="out" id="rmsg" aria-live="polite"></p>
+</div>
+<ol class="steps">
+<li><b>At the top</b><br>All its energy is height energy. It is not moving yet.</li>
+<li><b>Going down</b><br>Height energy turns into movement energy. It speeds up.</li>
+<li><b>At the bottom</b><br>It is fastest. Almost all energy is movement energy.</li>
+<li><b>Going up the other side</b><br>Movement energy turns back into height energy. It slows down.</li>
+<li><b>Each swing is lower</b><br>Rubbing turns a little energy into heat each time. With no rubbing, it would swing forever.</li>
+</ol>
+
+<h2 id="s6">6 — Energy chains</h2>
+<p>Energy often changes many times before you use it. Pick a chain and watch the energy move along it.</p>
+<div class="demo">
+<div class="ctl" id="chainBtns" style="margin-top:0"></div>
+<svg id="chain" viewBox="0 0 700 200" role="img" aria-label="Energy moving from box to box along a chain"></svg>
+<p class="out" id="cmsg" aria-live="polite"></p>
+</div>
+<p>Almost every chain on Earth starts at the <b>Sun</b>. Food, wood, coal, oil, gas and wind all got their energy from sunlight. You saw the generator step in <a href="01-how-electricity-is-made.html">How electricity is made</a>.</p>
+
+<h2 id="s7">7 — Wasted energy and efficiency</h2>
+<ul>
+<li>No machine turns all its energy into the form we want. The rest is <b>wasted</b>, mostly as heat.</li>
+<li><b>Efficiency</b> tells you how much is useful: useful energy ÷ energy put in × 100 = percent.</li>
+<li>Wasted energy is not lost. It just spreads out as heat we cannot use.</li>
+</ul>
+<div class="demo">
+<div class="ctl" id="effBtns" style="margin-top:0"></div>
+<p style="margin:12px 0 0">Each square is 1 J out of 100 J put in.</p>
+<div class="grid100" id="g100"></div>
+<div class="key"><span><b style="background:var(--green)"></b>Useful</span><span><b style="background:var(--red)"></b>Wasted as heat</span></div>
+<p class="out" id="emsg" aria-live="polite"></p>
+</div>
+<p>All these numbers are rough. They change from one model to another.</p>
+
+<h2 id="s8">8 — Power: how fast energy is used</h2>
+<ul>
+<li><b>Power</b> is how much energy is used each second. It is measured in <b>watts</b> (W).</li>
+<li>1 watt = 1 joule every second.</li>
+<li>A 10 W LED bulb uses 10 J each second. A 2,000 W kettle uses 2,000 J each second, so it heats water fast.</li>
+<li>You will go deeper in "Work and power: what a watt means".</li>
+</ul>
+
+<h2 id="s9">9 — Where all energy ends up</h2>
+<ul>
+<li>Follow any chain far enough and the energy ends as <b>heat</b>, spread thinly into the air.</li>
+<li>Spread-out heat is very hard to collect and use again.</li>
+<li>That is why we keep needing new energy from the Sun, fuel or wind, even though energy is never lost.</li>
+<li>Why heat always spreads out is a Level 2 topic: entropy.</li>
+</ul>
+
+<h4>Words used</h4>
+<table>
+<tr><th>Word</th><th>What it means</th></tr>
+<tr><td>Energy</td><td>The ability to make a change</td></tr>
+<tr><td>Joule (J)</td><td>The unit for energy</td></tr>
+<tr><td>Kinetic energy</td><td>Movement energy</td></tr>
+<tr><td>Potential energy</td><td>Stored energy, like height or stretch</td></tr>
+<tr><td>Thermal energy</td><td>Heat: atoms shaking</td></tr>
+<tr><td>Conservation of energy</td><td>The total energy never changes</td></tr>
+<tr><td>Efficiency</td><td>How much of the energy is useful, in percent</td></tr>
+<tr><td>Power (watt)</td><td>Energy used each second</td></tr>
+</table>
+
+<h4>Remember these five things</h4>
+<ol>
+<li>Energy is the ability to make a change. It is measured in joules.</li>
+<li>It is moving (movement, heat, light, sound, electrical) or stored (height, chemical, stretch, nuclear).</li>
+<li>Energy is never made or destroyed. It only changes form.</li>
+<li>Every machine wastes some energy, mostly as heat. Efficiency says how much is useful.</li>
+<li>Power is energy each second. 1 watt = 1 joule each second.</li>
+</ol>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt = x => x.toLocaleString('en-GB', { maximumFractionDigits: 1 });
+
+/* ---------- 5. the ramp ---------- */
+const PX = 50, G = 9.8, H = 250;                 // 50 px = 1 m, ramp is 5 m high
+const hpx = x => H * ((x - 350) / 300) ** 2;     // height in px above the bottom
+const slope = x => 2 * H * (x - 350) / 90000;
+const sy = x => 300 - hpx(x);
+let ball = { x: 50, dir: 1, heat: 0, E0: 0, run: false };
+const rampPath = Array.from({ length: 61 }, (_, i) => { const x = 50 + i * 10; return `${i ? 'L' : 'M'}${x} ${sy(x)}`; }).join('');
+$('ramp').innerHTML = `<path d="${rampPath} L650 320 L50 320Z" fill="var(--line)" opacity=".5"/><path d="${rampPath}" fill="none" stroke="var(--ink)" stroke-width="4"/>
+<line x1="20" y1="300" x2="20" y2="50" stroke="var(--alt)" stroke-width="1.5"/><text x="28" y="56" style="font-size:12px;font-weight:400">5 m</text><text x="28" y="300" style="font-size:12px;font-weight:400">0 m</text>
+<line id="hline" x1="20" x2="20" stroke="var(--amber)" stroke-width="6"/>
+<circle id="b" r="16" fill="var(--blue)" stroke="var(--bg)" stroke-width="3"/><line id="bs" stroke="var(--bg)" stroke-width="3"/>`;
+let roll = 0;
+function startX() { return 350 - 300 * Math.sqrt(+$('hs').value); }
+function resetBall() {
+  ball = { x: startX(), dir: 1, heat: 0, run: false };
+  ball.E0 = G * hpx(ball.x) / PX; roll = 0;
+  $('go').textContent = 'Let it go'; drawRamp();
+}
+function drawRamp() {
+  const pe = G * hpx(ball.x) / PX, ke = Math.max(0, ball.E0 - ball.heat - pe), top = 49;
+  // The ball sits on the ramp: move its centre 16 px along the line that points away from the ramp.
+  const y = sy(ball.x), n = slope(ball.x), len = Math.hypot(1, n);
+  const ax = ball.x - 16 * n / len, ay = y - 16 / len;
+  $('b').setAttribute('cx', ax); $('b').setAttribute('cy', ay);
+  $('bs').setAttribute('x1', ax); $('bs').setAttribute('y1', ay); $('bs').setAttribute('x2', ax + 14 * Math.cos(roll)); $('bs').setAttribute('y2', ay + 14 * Math.sin(roll));
+  $('hline').setAttribute('y1', 300); $('hline').setAttribute('y2', y);
+  const set = (id, v) => { $('b' + id).style.width = (v / top * 100) + '%'; $('v' + id).textContent = fmt(v) + ' J'; };
+  set('h', pe); set('k', ke); set('q', ball.heat); set('t', pe + ke + ball.heat);
+  const v = Math.sqrt(2 * ke);
+  $('rmsg').textContent = !ball.run && ball.heat === 0 ? `Ready at ${fmt(hpx(ball.x) / PX)} m high, with ${fmt(ball.E0)} J of height energy.`
+    : ball.E0 - ball.heat < .01 ? `The ball has stopped. All ${fmt(ball.E0)} J became heat in the ramp and the air. None was lost.`
+    : `Speed ${fmt(v)} metres a second. Total is still ${fmt(ball.E0)} J.`;
+}
+function moveBall(dt) {
+  const f = +$('fr').value;                      // rubbing force in newtons
+  for (let i = 0; i < 20; i++) {
+    const h = dt / 20, pe = G * hpx(ball.x) / PX, ke = ball.E0 - ball.heat - pe;
+    const v = Math.sqrt(Math.max(0, 2 * ke)) + 0.05;
+    const ds = v * h, dx = ball.dir * ds * PX / Math.hypot(1, slope(ball.x));
+    const nx = Math.min(650, Math.max(50, ball.x + dx)), npe = G * hpx(nx) / PX, heat = ball.heat + f * ds;
+    if (ball.E0 - heat - npe < 0) {
+      // Not enough energy to go further: turn round, or settle at the bottom.
+      if ((Math.abs(ball.x - 350) < 8 && ball.E0 - ball.heat < 0.02) || ball.E0 - ball.heat < 0.005) { ball.heat = ball.E0; ball.x = 350; ball.run = false; $('go').textContent = 'Start again'; return; }
+      ball.dir = -ball.dir; ball.heat = Math.min(ball.E0 - pe, ball.heat + f * ds * .1);
+      continue;
+    }
+    ball.x = nx; ball.heat = heat; roll += ball.dir * ds * PX / 16;
+  }
+}
+$('go').onclick = () => {
+  if (ball.run) { ball.run = false; $('go').textContent = 'Go on'; return; }
+  if (ball.E0 - ball.heat < .01) resetBall();
+  ball.run = true; $('go').textContent = 'Pause';
+};
+$('hs').oninput = resetBall;
+resetBall();
+
+/* ---------- 6. energy chains ---------- */
+const FORM = { light: '--amber', chemical: '--purple', movement: '--blue', heat: '--red', electrical: '--green' };
+const CHAINS = {
+  'Food to running': [['Sun', 'light'], ['Plant', 'chemical'], ['Your food', 'chemical'], ['Your legs', 'movement'], ['Your body', 'heat']],
+  'Power station to lamp': [['Gas burns', 'chemical'], ['Hot steam', 'heat'], ['Turbine spins', 'movement'], ['Generator', 'electrical'], ['Lamp', 'light']],
+  'Wind to phone': [['Wind', 'movement'], ['Turbine', 'movement'], ['Wires', 'electrical'], ['Phone battery', 'chemical'], ['Screen', 'light']],
+  'Torch': [['Battery', 'chemical'], ['Wire', 'electrical'], ['Bulb', 'light'], ['Room', 'heat']]
+};
+const WHY = {
+  'Food to running': ['Sunlight reaches a plant.', 'The plant stores the energy in sugar (chemical).', 'You eat the plant, or an animal that ate it.', 'Your muscles turn the chemical energy into movement.', 'In the end it all warms your body and the air.'],
+  'Power station to lamp': ['Gas burns, which frees its chemical energy.', 'The fire boils water into hot steam.', 'The steam pushes a turbine round (movement).', 'The turbine turns a generator (electrical).', 'The lamp turns electricity into light, and some heat.'],
+  'Wind to phone': ['Moving air has movement energy.', 'It pushes the turbine blades round.', 'A generator inside sends electricity down the wires.', 'Charging stores it in the battery as chemical energy.', 'The screen turns it into light, and some heat.'],
+  'Torch': ['The battery holds chemical energy.', 'It pushes electrons along the wire (electrical).', 'The bulb gives out light.', 'The light lands on walls and ends as a little heat.']
+};
+let chainName = 'Food to running', ct = 0;
+function buildChain() {
+  const c = CHAINS[chainName], w = 700 / c.length;
+  $('chain').innerHTML = c.map(([name, form], i) => {
+    const x = i * w + 8, col = `var(${FORM[form]})`;
+    return `<g class="box"><rect x="${x}" y="60" width="${w - 36}" height="84" rx="12" fill="var(--bg)" stroke="${col}" stroke-width="3"/>
+<text x="${x + (w - 36) / 2}" y="96" text-anchor="middle">${name}</text><text x="${x + (w - 36) / 2}" y="122" text-anchor="middle" style="font-weight:400;font-size:13px;fill:${col}">${form}</text></g>` +
+      (i < c.length - 1 ? `<path d="M${x + w - 32} 102 H${x + w + 2}" stroke="var(--alt)" stroke-width="2.5"/><path d="M${x + w - 4} 96 L${x + w + 4} 102 L${x + w - 4} 108" fill="none" stroke="var(--alt)" stroke-width="2.5"/>` : '');
+  }).join('') + `<circle id="pulse" r="11" cy="40" fill="var(--amber)"/><text x="8" y="182" id="ctext" style="font-weight:400;font-size:13px;fill:var(--alt)"></text>`;
+  ct = 0; tickChain(0);
+  document.querySelectorAll('#chainBtns button').forEach(b => b.setAttribute('aria-pressed', b.textContent === chainName));
+}
+function tickChain(dt) {
+  const c = CHAINS[chainName], w = 700 / c.length, per = 1.6;
+  ct = (ct + dt) % (c.length * per + 1);
+  const k = Math.min(c.length - 1, Math.floor(ct / per)), f = Math.min(1, (ct % per) / per);
+  const x = k * w + 8 + (w - 36) / 2 + (k < c.length - 1 && f > .6 ? (f - .6) / .4 * w : 0);
+  const p = $('pulse'); p.setAttribute('cx', x);
+  p.setAttribute('fill', css(FORM[c[k][1]]));
+  document.querySelectorAll('#chain .box rect').forEach((r, i) => r.setAttribute('stroke-width', i === k ? 6 : 3));
+  $('cmsg').textContent = `Step ${k + 1}: ${WHY[chainName][k]}`;
+}
+$('chainBtns').append(...Object.keys(CHAINS).map(n => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = () => { chainName = n; buildChain(); }; return b; }));
+buildChain();
+
+/* ---------- 7. efficiency ---------- */
+const DEV = { 'Old bulb': [5, 'light'], 'LED bulb': [35, 'light'], 'Car engine (petrol)': [25, 'movement'], 'Your muscles': [25, 'movement'], 'Electric motor': [90, 'movement'] };
+$('g100').innerHTML = '<i></i>'.repeat(100);
+const sq = [...$('g100').children];
+let effTimer;
+function showEff(name) {
+  const [use, form] = DEV[name];
+  document.querySelectorAll('#effBtns button').forEach(b => b.setAttribute('aria-pressed', b.textContent === name));
+  clearInterval(effTimer); let i = 0;
+  sq.forEach(s => s.style.background = '');
+  const paint = () => { const s = sq[i]; if (!s) return clearInterval(effTimer); s.style.background = i < use ? 'var(--green)' : 'var(--red)'; i++; };
+  if (calm) { while (i < 100) paint(); } else effTimer = setInterval(() => { paint(); paint(); }, 16);
+  $('emsg').textContent = `${name}: about ${use} J of every 100 J becomes useful ${form}. The other ${100 - use} J is heat. Efficiency = ${use} ÷ 100 × 100 = about ${use}%.`;
+}
+$('effBtns').append(...Object.keys(DEV).map(n => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = () => showEff(n); return b; }));
+showEff('Old bulb');
+
+/* ---------- one loop for all moving parts ---------- */
+let last = 0;
+function frame(t) {
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  if (ball.run) { moveBall(dt); drawRamp(); }
+  if (!calm) tickChain(dt);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(t => { last = t; frame(t); });
+if (calm) setInterval(() => tickChain(1.6), 2500); // with less motion, step from box to box instead
+}
+</script></body></html>
