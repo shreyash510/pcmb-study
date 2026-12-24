@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>What is inside an atom</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#212121);--ink:light-dark(#0d0d0d,#ececec);--alt:light-dark(#5d5d5d,#b4b4b4);--line:light-dark(#e5e5e5,#3a3a3a);--soft:light-dark(#f7f7f7,#2a2a2a);--blue:light-dark(#0f62fe,#78a9ff);--on:light-dark(#fff,#0b1a3a);--amber:light-dark(#b8640a,#f1a33a);--red:light-dark(#da1e28,#ff8389);--grey:light-dark(#8d8d8d,#a8a8a8);--green:light-dark(#198038,#42be65)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 ui-sans-serif,system-ui,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:800px;margin:auto;padding:28px 20px 72px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+h2{font-size:21px;line-height:1.3;margin:44px 0 10px;scroll-margin-top:12px}
+h4{font-size:16px;margin:24px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:24px}li{margin:4px 0}
+a{color:var(--blue)}
+.lead{color:var(--alt);font-size:17px}
+.callout{margin:18px 0;padding:12px 16px;border-radius:10px;border-left:4px solid var(--blue);background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.callout.warn{border-left-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.card{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.card b{display:block;margin-bottom:4px}.card p{margin:0;color:var(--alt);font-size:15px}
+.card.blue{border-color:color-mix(in srgb,var(--blue) 50%,transparent)}.card.amber{border-color:color-mix(in srgb,var(--amber) 60%,transparent)}.card.red{border-color:color-mix(in srgb,var(--red) 55%,transparent)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:18px 0}
+.steps>li{counter-increment:s;position:relative;margin:0 0 0 15px;padding:2px 0 14px 30px;border-left:2px solid var(--line)}
+.steps>li:last-child{border-left-color:transparent;padding-bottom:0}
+.steps>li::before{content:counter(s);position:absolute;left:-16px;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:var(--on);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.demo{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+.demo svg{display:block;width:100%;height:auto;max-height:460px}
+svg text{fill:var(--ink);font:600 15px ui-sans-serif,system-ui,sans-serif}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px}
+.ctl label{display:flex;align-items:center;gap:10px;font-weight:600}
+input[type=range]{width:min(260px,60vw);accent-color:var(--blue)}
+button{font:inherit;font-weight:600;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--blue);color:var(--on);border-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.out{margin:12px 0 0;font-weight:600;min-height:1.6em}
+.counter{display:grid;grid-template-columns:auto 40px 44px 40px;gap:8px;align-items:center}
+.counter span{text-align:center;font-size:20px;font-weight:700}
+.counter button{padding:0;width:40px;font-size:20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.facts div{padding:8px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.facts small{display:block;color:var(--alt);font-size:13px}.facts b{font-size:18px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-size:13px;color:var(--alt)}
+.toc{columns:2 220px;padding-left:22px}
+.pop{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+</style></head><body><main>
+
+<h1>What is inside an atom</h1>
+<p class="lead">Everything you can touch is made of atoms. This page shows what an atom is made of, and why that decides what a thing is.</p>
+
+<div class="callout"><b>In one line.</b> An atom is a tiny heavy middle (the <b>nucleus</b>, made of protons and neutrons) with very light <b>electrons</b> around it. Almost all of it is empty space.</div>
+
+<h4>On this page</h4>
+<ol class="toc">
+<li><a href="#s1">How small an atom is</a></li>
+<li><a href="#s2">The three parts</a></li>
+<li><a href="#s3">Build your own atom</a></li>
+<li><a href="#s4">How we found the nucleus</a></li>
+<li><a href="#s5">Protons decide the element</a></li>
+<li><a href="#s6">Electrons sit in layers</a></li>
+<li><a href="#s7">Charge: atoms and ions</a></li>
+<li><a href="#s8">Neutrons and isotopes</a></li>
+<li><a href="#s9">The real picture is a cloud</a></li>
+</ol>
+
+<h2 id="s1">1 — How small an atom is</h2>
+<ul>
+<li>One atom is about <b>0.1 nanometre</b> wide. That is 0.0000001 mm.</li>
+<li>About <b>10 million atoms</b> side by side make a line 1 mm long.</li>
+<li>One grain of salt holds more than a <b>billion billion</b> atoms.</li>
+</ul>
+<div class="demo">
+<svg id="zoom" viewBox="0 0 700 300" role="img" aria-label="Zooming in, step by step, from a grain of salt down to the nucleus of an atom"></svg>
+<div class="ctl"><label for="zs">Zoom <input id="zs" type="range" min="0" max="6" step="1" value="0"></label><button id="zplay" class="main" type="button">Zoom in for me</button></div>
+<p class="out" id="zmsg" aria-live="polite"></p>
+</div>
+
+<h2 id="s2">2 — The three parts</h2>
+<div class="cards">
+<div class="card red"><b>Proton (+)</b><p>In the nucleus. Has a plus charge. Its count decides which element the atom is.</p></div>
+<div class="card"><b>Neutron (no charge)</b><p>In the nucleus too. About as heavy as a proton. Helps hold the nucleus together.</p></div>
+<div class="card blue"><b>Electron (−)</b><p>Around the nucleus. Has a minus charge. About 1,800 times lighter than a proton.</p></div>
+</div>
+<table>
+<tr><th>Part</th><th>Charge</th><th>Where</th><th>Weight</th></tr>
+<tr><td>Proton</td><td>+1</td><td>Nucleus</td><td>1</td></tr>
+<tr><td>Neutron</td><td>0</td><td>Nucleus</td><td>1</td></tr>
+<tr><td>Electron</td><td>−1</td><td>Around the nucleus</td><td>1 ÷ 1,836</td></tr>
+</table>
+<ul>
+<li>Plus and minus pull on each other. This pull keeps the electrons near the nucleus.</li>
+<li>Protons push each other away. A very strong force inside the nucleus (the <b>strong force</b>) holds them together anyway. It only works over very short distances.</li>
+</ul>
+
+<h2 id="s3">3 — Build your own atom</h2>
+<p>Add or take away parts. Watch the name, the weight and the charge change. The nucleus is drawn far too big, so you can see it.</p>
+<div class="demo">
+<svg id="atom" viewBox="0 0 440 440" role="img" aria-label="An atom you can build: protons and neutrons in the middle, electrons in layers around it"></svg>
+<div class="ctl" style="gap:10px 28px">
+<div class="counter"><b>Protons</b><button type="button" data-k="p" data-d="-1" aria-label="One less proton">−</button><span id="cp"></span><button type="button" data-k="p" data-d="1" aria-label="One more proton">+</button></div>
+<div class="counter"><b>Neutrons</b><button type="button" data-k="n" data-d="-1" aria-label="One less neutron">−</button><span id="cn"></span><button type="button" data-k="n" data-d="1" aria-label="One more neutron">+</button></div>
+<div class="counter"><b>Electrons</b><button type="button" data-k="e" data-d="-1" aria-label="One less electron">−</button><span id="ce"></span><button type="button" data-k="e" data-d="1" aria-label="One more electron">+</button></div>
+</div>
+<div class="ctl"><span>Try:</span><button type="button" data-pre="1,0,1">Hydrogen</button><button type="button" data-pre="2,2,2">Helium</button><button type="button" data-pre="6,6,6">Carbon</button><button type="button" data-pre="8,8,8">Oxygen</button><button type="button" data-pre="11,12,11">Sodium</button><button type="button" data-pre="11,12,10">Sodium ion</button><button type="button" data-pre="6,8,6">Carbon-14</button></div>
+<div class="ctl"><label><input id="cloud" type="checkbox"> Show the cloud picture</label></div>
+<div class="facts">
+<div><small>Element</small><b id="fel"></b></div>
+<div><small>Weight (mass number)</small><b id="fmass"></b></div>
+<div><small>Charge</small><b id="fch"></b></div>
+<div><small>Layers of electrons</small><b id="fsh"></b></div>
+</div>
+<p class="out" id="amsg" aria-live="polite"></p>
+</div>
+
+<h2 id="s4">4 — How we found the nucleus</h2>
+<p>In 1909, Hans Geiger and Ernest Marsden, working for Ernest Rutherford, fired tiny particles at very thin gold foil. People thought an atom was a soft ball of plus charge with electrons inside, so every particle should pass through.</p>
+<div class="demo">
+<svg id="ruth" viewBox="0 0 700 300" role="img" aria-label="Tiny particles fly at a gold foil. Most go straight through, a few bend, and a very few bounce back."></svg>
+<div class="ctl"><button id="rgo" class="main" type="button">Start firing</button><button id="rreset" type="button">Clear</button></div>
+<div class="facts">
+<div><small>Went straight through</small><b id="r0">0</b></div>
+<div><small>Bent a little</small><b id="r1">0</b></div>
+<div><small>Bounced back</small><b id="r2">0</b></div>
+</div>
+</div>
+<ol class="steps">
+<li><b>Most went straight through</b><br>So an atom is mostly empty space.</li>
+<li><b>A few bent sharply</b><br>Something small with a plus charge pushed them away.</li>
+<li><b>About 1 in 8,000 bounced back</b><br>That small thing is also very heavy. Rutherford called it the nucleus (1911).</li>
+</ol>
+<div class="callout"><b>How empty?</b> If the nucleus were a pea in the middle of a big football stadium, the electrons would be like dust at the far seats. More than 99.9% of an atom's weight is in that pea.</div>
+
+<h2 id="s5">5 — Protons decide the element</h2>
+<ul>
+<li>The number of protons is the <b>atomic number</b>. It is the atom's name tag.</li>
+<li>Change the number of protons and you have a different element.</li>
+<li>The periodic table puts the elements in order of this number (next topic).</li>
+</ul>
+<table>
+<tr><th>Protons</th><th>Element</th><th>Where you meet it</th></tr>
+<tr><td>1</td><td>Hydrogen</td><td>Water, the Sun</td></tr>
+<tr><td>6</td><td>Carbon</td><td>Every living thing, pencils</td></tr>
+<tr><td>8</td><td>Oxygen</td><td>The air you breathe</td></tr>
+<tr><td>29</td><td>Copper</td><td>Electric wires</td></tr>
+<tr><td>79</td><td>Gold</td><td>Rings, phone chips</td></tr>
+</table>
+
+<h2 id="s6">6 — Electrons sit in layers</h2>
+<ul>
+<li>Electrons fill layers (also called shells) from the inside out.</li>
+<li>In the simple picture, the first layer holds 2, the next 8, the next 8 (for the first 20 elements).</li>
+<li>Bigger atoms have bigger layers. Copper is 2, 8, 18 and 1.</li>
+<li>The <b>outer layer</b> decides how an atom joins with others. A full outer layer is calm.</li>
+</ul>
+<div class="cards">
+<div class="card blue"><b>Sodium: 2, 8, 1</b><p>One lonely outer electron. Sodium gives it away easily.</p></div>
+<div class="card amber"><b>Chlorine: 2, 8, 7</b><p>One short of a full layer. Chlorine grabs one electron.</p></div>
+<div class="card"><b>Neon: 2, 8</b><p>Full outer layer. Neon joins with almost nothing.</p></div>
+</div>
+<p>Sodium gives one electron to chlorine, and they stick together as table salt. You will see this in "Why atoms join together".</p>
+
+<h2 id="s7">7 — Charge: atoms and ions</h2>
+<ul>
+<li>A normal atom has the <b>same number</b> of protons and electrons. The plus and minus cancel. It has no charge.</li>
+<li>An atom that loses electrons has more plus: a <b>positive ion</b>, like Na⁺.</li>
+<li>An atom that gains electrons has more minus: a <b>negative ion</b>, like Cl⁻.</li>
+<li>Only electrons move this way. Protons stay locked in the nucleus.</li>
+</ul>
+<p>Try it above: pick "Sodium", then press − next to Electrons.</p>
+
+<h2 id="s8">8 — Neutrons and isotopes</h2>
+<ul>
+<li>Atoms of one element can have different numbers of neutrons. These are <b>isotopes</b>.</li>
+<li>Most carbon has 6 neutrons: <b>carbon-12</b> (6 + 6). A little has 8: <b>carbon-14</b> (6 + 8).</li>
+<li>Isotopes act the same in chemistry, because their electrons are the same.</li>
+<li>Some isotopes are unsteady and break apart over time. Carbon-14 does this, which lets scientists find the age of old bones and wood.</li>
+</ul>
+
+<h2 id="s9">9 — The real picture is a cloud</h2>
+<ul>
+<li>The neat circles are a helpful drawing, not the truth.</li>
+<li>An electron has no exact path. We only know where it is <b>likely</b> to be.</li>
+<li>So a real atom looks like a fuzzy cloud, thick where an electron is often found.</li>
+<li>Tick "Show the cloud picture" in section 3 to see it. You will learn the real shapes in Level 3 (orbitals).</li>
+</ul>
+
+<h4>Words used</h4>
+<table>
+<tr><th>Word</th><th>What it means</th></tr>
+<tr><td>Atom</td><td>The smallest piece of an element</td></tr>
+<tr><td>Nucleus</td><td>The tiny, heavy middle of an atom</td></tr>
+<tr><td>Proton</td><td>A plus part in the nucleus</td></tr>
+<tr><td>Neutron</td><td>A part with no charge in the nucleus</td></tr>
+<tr><td>Electron</td><td>A light minus part around the nucleus</td></tr>
+<tr><td>Atomic number</td><td>How many protons; it names the element</td></tr>
+<tr><td>Ion</td><td>An atom with extra or missing electrons</td></tr>
+<tr><td>Isotope</td><td>Same element, different number of neutrons</td></tr>
+</table>
+
+<h4>Remember these five things</h4>
+<ol>
+<li>An atom is a tiny heavy nucleus with light electrons around it.</li>
+<li>Protons (+) and neutrons sit in the nucleus. Electrons (−) are outside.</li>
+<li>The number of protons decides the element.</li>
+<li>Electrons fill layers, and the outer layer decides how atoms join.</li>
+<li>Gain or lose electrons and you get an ion. Change neutrons and you get an isotope.</li>
+</ol>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* ---------- 1. zoom ladder ---------- */
+const Z = [
+  ['A grain of salt', 'about 0.5 mm', 'You can just see it with your eyes.'],
+  ['A human hair', 'about 0.07 mm wide', 'About 7 times thinner than the salt grain.'],
+  ['A bacterium', 'about 0.002 mm', 'You need a microscope from here on.'],
+  ['A virus', 'about 0.0001 mm', 'Even a normal microscope cannot see it.'],
+  ['A sugar molecule', 'about 1 nanometre', 'A molecule is a few atoms joined together.'],
+  ['One atom', 'about 0.1 nanometre', 'A nucleus with electrons around it.'],
+  ['The nucleus', 'about 10,000 times smaller than the atom', 'Protons and neutrons packed together.']
+];
+const pics = [
+  '<rect x="-60" y="-60" width="120" height="120" rx="6" fill="#e8eef7" stroke="#9aa7b8" stroke-width="3" transform="rotate(12)"/><path d="M-60 -60 L-30 -85 L90 -85 L60 -60Z" fill="#f5f8fc" stroke="#9aa7b8" stroke-width="3" transform="rotate(12)"/>',
+  '<path d="M-200 30 C-80 -40 80 60 200 -20" fill="none" stroke="#6b4a2b" stroke-width="40" stroke-linecap="round"/><path d="M-200 30 C-80 -40 80 60 200 -20" fill="none" stroke="#8a6440" stroke-width="12" stroke-linecap="round" opacity=".6"/>',
+  '<rect x="-110" y="-40" width="220" height="80" rx="40" fill="#5fae6a" stroke="#2f6b38" stroke-width="4"/><path d="M110 0 C150 -10 170 20 210 5" fill="none" stroke="#2f6b38" stroke-width="4"/><circle cx="-30" cy="0" r="12" fill="#2f6b38" opacity=".5"/><circle cx="30" cy="-8" r="8" fill="#2f6b38" opacity=".5"/>',
+  '<circle r="70" fill="#c27ad6" stroke="#7a3d8c" stroke-width="4"/>' + Array.from({length:12}, (_, i) => { const a = i / 12 * 6.283; return `<line x1="${70*Math.cos(a)}" y1="${70*Math.sin(a)}" x2="${100*Math.cos(a)}" y2="${100*Math.sin(a)}" stroke="#7a3d8c" stroke-width="5"/><circle cx="${104*Math.cos(a)}" cy="${104*Math.sin(a)}" r="9" fill="#7a3d8c"/>`; }).join(''),
+  (() => { const pts = Array.from({length:6}, (_, i) => { const a = i / 6 * 6.283 - 1.57; return [70*Math.cos(a), 70*Math.sin(a)]; }); return pts.map((p, i) => `<line x1="${p[0]}" y1="${p[1]}" x2="${pts[(i+1)%6][0]}" y2="${pts[(i+1)%6][1]}" stroke="#888" stroke-width="8"/>`).join('') + pts.map((p, i) => `<line x1="${p[0]}" y1="${p[1]}" x2="${p[0]*1.6}" y2="${p[1]*1.6}" stroke="#888" stroke-width="6"/><circle cx="${p[0]*1.6}" cy="${p[1]*1.6}" r="13" fill="${i%2?'#f2f2f2':'#da1e28'}" stroke="#555" stroke-width="2"/><circle cx="${p[0]}" cy="${p[1]}" r="20" fill="#444"/>`).join(''); })(),
+  '<circle r="110" fill="#78a9ff" opacity=".18"/><circle r="70" fill="#78a9ff" opacity=".22"/><circle r="9" fill="#da1e28"/>' + [[50,0.3],[50,3.4],[95,1.2],[95,2.5],[95,4.1],[95,5.4]].map(([r,a]) => `<circle cx="${r*Math.cos(a)}" cy="${r*Math.sin(a)}" r="6" fill="#0f62fe"/>`).join(''),
+  Array.from({length:12}, (_, i) => { const r = 16*Math.sqrt(i+.5), a = i*2.4; return `<circle cx="${r*Math.cos(a)}" cy="${r*Math.sin(a)}" r="20" fill="${i%2?'#8d8d8d':'#da1e28'}" stroke="#fff" stroke-width="2"/>`; }).join('')
+];
+let zi = -1, ztimer;
+function zoomTo(i) {
+  if (i === zi) return;
+  const svg = $('zoom'), into = i > zi;
+  const old = svg.querySelector('g.pop');
+  if (old) { old.style.transform = into ? 'translate(260px,150px) scale(6)' : 'translate(260px,150px) scale(.05)'; old.style.opacity = 0; setTimeout(() => old.remove(), 700); }
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('class', 'pop'); g.innerHTML = pics[i];
+  g.style.transform = into && zi >= 0 ? 'translate(260px,150px) scale(.05)' : 'translate(260px,150px) scale(1)';
+  g.style.opacity = zi >= 0 ? 0 : 1;
+  svg.insertBefore(g, svg.querySelector('.ztext'));
+  requestAnimationFrame(() => requestAnimationFrame(() => { g.style.transform = 'translate(260px,150px) scale(1)'; g.style.opacity = 1; }));
+  zi = i;
+  svg.querySelector('.zname').textContent = Z[i][0];
+  svg.querySelector('.zsize').textContent = Z[i][1];
+  svg.querySelectorAll('.zdot').forEach((d, k) => d.setAttribute('fill', k <= i ? css('--blue') : css('--line')));
+  $('zmsg').textContent = `${Z[i][0]}: ${Z[i][1]}. ${Z[i][2]}`;
+  $('zs').value = i;
+}
+$('zoom').innerHTML = '<g class="ztext"><text class="zname" x="690" y="120" text-anchor="end" style="font-size:24px"></text><text class="zsize" x="690" y="150" text-anchor="end" style="font-weight:400;fill:var(--alt)"></text>' +
+  Z.map((_, k) => `<circle class="zdot" cx="${520 + k*25}" cy="190" r="8"/>`).join('') + '<text x="520" y="222" style="font-weight:400;font-size:13px;fill:var(--alt)">each dot: much smaller</text></g>';
+zoomTo(0);
+$('zs').oninput = () => { clearInterval(ztimer); $('zplay').textContent = 'Zoom in for me'; zoomTo(+$('zs').value); };
+$('zplay').onclick = () => {
+  if (ztimer) { clearInterval(ztimer); ztimer = 0; $('zplay').textContent = 'Zoom in for me'; return; }
+  if (zi === 6) zoomTo(0);
+  $('zplay').textContent = 'Stop';
+  ztimer = setInterval(() => { if (zi >= 6) { clearInterval(ztimer); ztimer = 0; $('zplay').textContent = 'Start again'; return; } zoomTo(zi + 1); }, 1800);
+};
+
+/* ---------- 3. atom builder ---------- */
+const EL = [['H','Hydrogen',0],['He','Helium',2],['Li','Lithium',4],['Be','Beryllium',5],['B','Boron',6],['C','Carbon',6],['N','Nitrogen',7],['O','Oxygen',8],['F','Fluorine',10],['Ne','Neon',10],['Na','Sodium',12],['Mg','Magnesium',12],['Al','Aluminium',14],['Si','Silicon',14],['P','Phosphorus',16],['S','Sulfur',16],['Cl','Chlorine',18],['Ar','Argon',22],['K','Potassium',20],['Ca','Calcium',20]];
+const CAP = [2, 8, 8, 2], RAD = [78, 118, 158, 198];
+const st = { p: 6, n: 6, e: 6 };
+const LIM = { p: [1, 20], n: [0, 30], e: [0, 20] };
+let spin = 0, cloudDots = [];
+const layers = e => { const out = []; let left = e; for (const c of CAP) { if (left <= 0) break; out.push(Math.min(c, left)); left -= c; } return out; };
+
+function drawAtom() {
+  const svg = $('atom'), red = css('--red'), grey = css('--grey'), blue = css('--blue'), ink = css('--ink');
+  const sh = layers(st.e), N = st.p + st.n;
+  let h = '';
+  if (!$('cloud').checked) h += RAD.slice(0, Math.max(sh.length, 1)).map(r => `<circle cx="220" cy="220" r="${r}" fill="none" stroke="${ink}" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="4 5"/>`).join('');
+  else h += cloudDots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="${blue}" fill-opacity=".55"/>`).join('');
+  for (let i = 0; i < N; i++) {
+    const r = 9.5 * Math.sqrt(i + .5), a = i * 2.39996;
+    const proton = Math.floor((i + 1) * st.p / N) > Math.floor(i * st.p / N);
+    h += `<circle cx="${220 + r*Math.cos(a)}" cy="${220 + r*Math.sin(a)}" r="9" fill="${proton ? red : grey}" stroke="var(--bg)" stroke-width="1.5"/>`;
+  }
+  if (!$('cloud').checked) sh.forEach((c, k) => {
+    for (let j = 0; j < c; j++) {
+      const a = j / c * 6.283 + spin * (1.2 - k * .25);
+      h += `<circle cx="${220 + RAD[k]*Math.cos(a)}" cy="${220 + RAD[k]*Math.sin(a)}" r="8" fill="${blue}" stroke="var(--bg)" stroke-width="2"/>`;
+    }
+  });
+  svg.innerHTML = h;
+}
+function makeCloud() {
+  const sh = layers(st.e); cloudDots = [];
+  sh.forEach((c, k) => { for (let j = 0; j < c * 45; j++) { const a = Math.random() * 6.283, r = RAD[k] + (Math.random() + Math.random() + Math.random() - 1.5) * 34; cloudDots.push([220 + r*Math.cos(a), 220 + r*Math.sin(a)]); } });
+}
+function sayAtom() {
+  const [sym, name, usual] = EL[st.p - 1], ch = st.p - st.e, sh = layers(st.e);
+  $('cp').textContent = st.p; $('cn').textContent = st.n; $('ce').textContent = st.e;
+  $('fel').textContent = `${name} (${sym})`;
+  $('fmass').textContent = st.p + st.n;
+  $('fch').textContent = ch === 0 ? '0' : (ch > 0 ? '+' : '−') + Math.abs(ch);
+  $('fsh').textContent = sh.length ? sh.join(', ') : 'none';
+  const parts = [];
+  parts.push(`${st.p} proton${st.p > 1 ? 's' : ''}, so it is ${name.toLowerCase()}.`);
+  if (ch === 0) parts.push('Protons and electrons are equal, so it has no charge.');
+  else if (ch > 0) parts.push(`It lost ${ch} electron${ch > 1 ? 's' : ''}, so it is a positive ion (${sym}${ch > 1 ? ch : ''}⁺).`);
+  else parts.push(`It gained ${-ch} electron${ch < -1 ? 's' : ''}, so it is a negative ion (${sym}${ch < -1 ? -ch : ''}⁻).`);
+  if (st.n !== usual) parts.push(`Most ${name.toLowerCase()} has ${usual} neutron${usual === 1 ? '' : 's'}. This one is the isotope ${name.toLowerCase()}-${st.p + st.n}.`);
+  const outer = sh[sh.length - 1], cap = CAP[sh.length - 1];
+  if (sh.length && outer === cap && ch === 0) parts.push('Its outer layer is full, so it hardly joins with anything.');
+  $('amsg').textContent = parts.join(' ');
+}
+function setAtom() { makeCloud(); sayAtom(); drawAtom(); }
+document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+  const k = b.dataset.k, v = st[k] + +b.dataset.d;
+  if (v < LIM[k][0] || v > LIM[k][1]) return;
+  st[k] = v; setAtom();
+});
+document.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { [st.p, st.n, st.e] = b.dataset.pre.split(',').map(Number); setAtom(); });
+$('cloud').onchange = setAtom;
+setAtom();
+
+/* ---------- 4. gold foil ---------- */
+const R = $('ruth');
+R.innerHTML = `<rect x="0" y="0" width="70" height="300" fill="var(--line)" opacity=".6"/><text x="35" y="292" text-anchor="middle" style="font-size:12px;font-weight:400">source</text>
+<rect x="336" y="10" width="28" height="280" fill="#f1c21b" opacity=".35"/><text x="350" y="300" text-anchor="middle" style="font-size:13px">gold foil</text>` +
+  Array.from({length:10}, (_, i) => `<circle cx="350" cy="${25 + i*28}" r="3.5" fill="var(--red)"/>`).join('') + '<g id="alpha"></g>';
+const A = $('alpha'); let parts = [], counts = [0, 0, 0], running = false, last = 0, acc = 0;
+function fire() {
+  const y = 20 + Math.random() * 260;
+  const ny = 25 + Math.round((y - 25) / 28) * 28, b = y - ny;
+  const dot = document.createElementNS(NS, 'circle');
+  dot.setAttribute('r', 3.5); dot.setAttribute('fill', css('--blue'));
+  A.appendChild(dot);
+  parts.push({ x: 70, y, vx: 260, vy: 0, b, hit: false, dot });
+}
+function step(t) {
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  if (running) { acc += dt * 18; while (acc > 1) { acc--; if (parts.length < 160) fire(); } }
+  for (const q of parts) {
+    if (!q.hit && q.x >= 350) {
+      q.hit = true;
+      const ab = Math.max(Math.abs(q.b), .01), th = 2 * Math.atan(.22 / ab), s = q.b < 0 ? -1 : 1;
+      const sp = Math.hypot(q.vx, q.vy); q.vx = sp * Math.cos(th); q.vy = s * sp * Math.sin(th);
+      counts[th < .17 ? 0 : th < 1.57 ? 1 : 2]++;
+      $('r0').textContent = counts[0]; $('r1').textContent = counts[1]; $('r2').textContent = counts[2];
+      if (th >= .17) q.dot.setAttribute('fill', th < 1.57 ? css('--amber') : css('--red'));
+    }
+    q.x += q.vx * dt; q.y += q.vy * dt;
+    q.dot.setAttribute('cx', q.x); q.dot.setAttribute('cy', q.y);
+  }
+  parts = parts.filter(q => { const out = q.x > 710 || q.x < 60 || q.y < -10 || q.y > 310; if (out) q.dot.remove(); return !out; });
+  /* electrons in section 3 keep turning */
+  if (!calm && !$('cloud').checked) { spin += dt * .9; drawAtom(); }
+  else if (!calm && $('cloud').checked && Math.random() < .15) { makeCloud(); drawAtom(); }
+  requestAnimationFrame(step);
+}
+$('rgo').onclick = () => { running = !running; $('rgo').textContent = running ? 'Stop firing' : 'Start firing'; };
+$('rreset').onclick = () => { parts.forEach(q => q.dot.remove()); parts = []; counts = [0, 0, 0]; ['r0','r1','r2'].forEach(i => $(i).textContent = 0); };
+requestAnimationFrame(t => { last = t; step(t); });
+}
+</script></body></html>

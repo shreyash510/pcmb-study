@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study</title>
+<link rel="icon" href="data:,">
+<script>
+// Set the theme before the first paint, so there is no flash of light.
+{ let t; try { t = localStorage.getItem('study-theme'); } catch {}
+  document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; }
+</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="side-resize" title="Drag to resize, double-click to reset"></div>
+    <div class="side-top">
+      <a href="#" class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg>Study</a>
+      <button class="icon-btn side-toggle" type="button" aria-label="Close menu" title="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+    </div>
+    <div class="side-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="find" type="search" placeholder="Search all pages" aria-label="Search all pages" autocomplete="off"></div>
+    <nav id="nav" aria-label="Study folders"></nav>
+    <div class="side-foot">
+      <div class="who"><b>My progress</b><span id="stats"></span></div>
+      <button id="theme" class="icon-btn" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+    </div>
+  </aside>
+  <div class="nav-overlay"></div>
+  <div class="chat">
+    <header class="topbar">
+      <button class="icon-btn side-toggle" type="button" aria-label="Open menu" title="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+      <a href="#" class="top-title">Study <span id="crumb"></span></a>
+      <div class="top-right">
+        <label id="done-box" hidden>Done <input id="done" type="checkbox" role="switch"></label>
+        <label title="Show only today's chapters in the menu">Today only <input id="only" type="checkbox" role="switch"></label>
+      </div>
+    </header>
+    <main id="view"></main>
+    <p id="toast" role="status"></p>
+    <div class="composer"><div id="pager" class="composer-box"></div></div>
+  </div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

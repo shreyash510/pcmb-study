@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How electricity is made</title>
+<meta name="claude:search" content="A moving picture lesson on how a generator makes electricity. Turn a copper coil between two magnets with a slider, open and close the switch, and watch electrons move inside the wire and light a bulb. Also shows a copper atom with 29 electrons and loose electrons in a wire. Copper colours with blue electrons. Physics explainer, generator simulation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4b78f,#3a1708);--alt:light-dark(#ffffff,#241009);--ink:light-dark(#2a0f06,#ffe9dc);--wire:light-dark(#a8481a,#d9763f);--e:light-dark(#0a3fe0,#8ab6ff);--on:light-dark(#fff,#0b1a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+section{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+section>div{max-width:1100px;margin:auto}
+.alt{background:var(--alt)}
+.two{display:grid;gap:20px 48px;align-items:center}
+@media(min-width:680px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+h1,h2{font-weight:600;line-height:1.08;margin:0 0 12px}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,4vw,36px)}
+p{margin:0 0 12px;max-width:62ch}
+svg{display:block;width:100%;height:auto;max-height:560px}
+svg text{font:600 17px Outfit,system-ui,sans-serif;fill:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:12px}
+label{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600}
+input{accent-color:var(--e)}input[type=range]{width:min(220px,45vw);height:44px}input[type=checkbox]{width:24px;height:24px}
+:focus-visible{outline:3px solid var(--e);outline-offset:3px}
+#msg{font-size:20px;font-weight:600;min-height:3em;margin-top:8px}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:44px;padding:8px 20px;border:0;border-radius:8px;background:var(--e);color:var(--on);cursor:pointer}
+</style></head><body>
+<section><div>
+<h1>Turn the coil, light the bulb</h1>
+<p>Blue dots are loose electrons. They are already in the copper. The turning coil only pushes them.</p>
+<svg viewBox="0 0 700 450" role="img" aria-label="A copper coil turns between two magnets. Electrons move inside the wire, through a bulb and back.">
+<rect x="20" y="60" width="150" height="190" rx="6" fill="#c8202f"/><rect x="530" y="60" width="150" height="190" rx="6" fill="#2b5f8f"/>
+<text x="95" y="172" text-anchor="middle" style="fill:#fff;font-size:52px">N</text><text x="605" y="172" text-anchor="middle" style="fill:#fff;font-size:52px">S</text>
+<text x="95" y="44" text-anchor="middle">Magnet</text><text x="605" y="44" text-anchor="middle">Magnet</text><text x="350" y="32" text-anchor="middle">Turning copper coil</text>
+<polyline id="coil" fill="none" stroke="var(--wire)" stroke-width="16" stroke-linejoin="round"/>
+<g fill="none" stroke="var(--wire)" stroke-width="16" stroke-linejoin="round"><path d="M340 310H200V400H325"/><path d="M360 310H500V400H375"/></g>
+<path id="gap" d="M500 335V375" stroke="var(--bg)" stroke-width="20"/><path id="arm" d="M500 378L532 342" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
+<text x="548" y="362">Switch</text>
+<circle id="glow" cx="350" cy="392" r="54" fill="#ffe14d" opacity="0"/><circle cx="350" cy="392" r="28" fill="var(--alt)" stroke="var(--ink)" stroke-width="3"/><circle id="lit" cx="350" cy="392" r="26" fill="#ffd400" opacity="0"/>
+<text x="296" y="438" text-anchor="end">Bulb</text>
+<g id="dots"></g></svg>
+<div class="ctl"><label for="sp">Turning speed <input id="sp" type="range" min="0" max="3" step="0.1" value="1"></label>
+<label for="sw"><input id="sw" type="checkbox" checked> Switch closed (full loop)</label></div>
+<p id="msg" aria-live="polite"></p>
+</div></section>
+
+<section class="alt"><div class="two">
+<svg id="atom" viewBox="0 0 400 400" role="img" aria-label="Copper atom: nucleus with 29 protons, and layers of 2, 8, 18 and 1 electrons"></svg>
+<div><h2>One copper atom has 29 electrons</h2>
+<p>They sit in layers: 2, 8, 18 and 1. The first 28 stay with their atom.</p>
+<p>The last one, drawn big, is far from the nucleus and held weakly. In a piece of copper it becomes a <strong>loose electron</strong>.</p>
+<p>The nucleus in the middle holds 29 protons (+) and the neutrons.</p>
+<p>This is a simple drawing. Real electrons do not run on neat circles, and the real nucleus is far smaller.</p></div>
+</div></section>
+
+<section><div>
+<h2>Inside the copper wire</h2>
+<p id="wmsg"></p>
+<svg viewBox="0 0 700 190" role="img" aria-label="Loose electrons moving between fixed copper atoms inside a wire"><rect y="15" width="700" height="160" fill="var(--wire)"/><g id="fixed"></g><g id="free"></g></svg>
+<div class="ctl"><button id="push" type="button"></button></div>
+<p style="margin-top:16px">The big circles are copper atoms, which stay in place. They are marked + because each one has shared its loose electron. The electrons stay inside the wire. Real ones drift very slowly, so this is sped up.</p>
+</div></section>
+<script>
+{
+const $=i=>document.getElementById(i),hot=window.claude?.hot;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let push=false,th=.5,off=0,last=0,at=0;
+const dot=(r)=>`<circle r="${r}" fill="var(--e)" stroke="#fff" stroke-width="1.5"/>`;
+const N=44;$('dots').innerHTML=dot(6).repeat(N);const dots=[...$('dots').children];
+const shells=[[2,55],[8,90],[18,130],[1,178]];
+$('atom').innerHTML=shells.map(([n,r])=>`<circle cx="200" cy="200" r="${r}" fill="none" stroke="var(--ink)" opacity=".35"/>`).join('')+
+'<circle cx="200" cy="200" r="32" fill="#c8202f"/><text x="200" y="206" text-anchor="middle" style="fill:#fff">29+</text>'+
+shells.map(([n,r],k)=>`<g>${Array.from({length:n},(_,i)=>{const a=i/n*6.283-.8;return `<circle cx="${200+r*Math.cos(a)}" cy="${200+r*Math.sin(a)}" r="${k==3?13:6}" fill="var(--e)"/>`}).join('')}</g>`).join('');
+const rings=[...$('atom').querySelectorAll('g')];
+$('fixed').innerHTML=Array.from({length:30},(_,i)=>{const x=35+i%10*70,y=45+(i/10|0)*50;return `<circle cx="${x}" cy="${y}" r="17" fill="#f4b78f"/><text x="${x}" y="${y+6}" text-anchor="middle" style="fill:#2a0f06">+</text>`}).join('');
+const free=Array.from({length:30},(_,i)=>({x:i%10*70+5,y:28+(i/10|0)*50+Math.random()*20,a:Math.random()*6.28}));
+$('free').innerHTML=dot(7).repeat(30);const fd=[...$('free').children];
+const path=c=>{const w=140*c,g=10*c;return [[325,400],[200,400],[200,310],[350-g,310],[350-g,270],[350-w,270],[350-w,60],[350+w,60],[350+w,270],[350+g,270],[350+g,310],[500,310],[500,400],[375,400],[325,400]]};
+const P0=path(1),len=P0.slice(1).map((p,i)=>Math.hypot(p[0]-P0[i][0],p[1]-P0[i][1])),total=len.reduce((a,b)=>a+b);
+const say=()=>{const s=+$('sp').value,on=$('sw').checked;
+$('msg').textContent=!s?'The coil is still. The magnets are there, but there is no push and no electricity.':!on?'The coil turns and pushes, but the loop is broken. Electrons cannot flow, so the bulb is off.':'Electrons go back and forth inside the wire (AC). The push is strongest when the coil looks widest.';
+$('gap').style.display=$('arm').style.display=on?'none':'';
+$('push').textContent=push?'Stop the push':'Push the electrons';
+$('wmsg').textContent=push?'With a push, they all drift the same way. This is electric current.':'With no push, loose electrons move in random directions. There is no current.'};
+const draw=()=>{const c=Math.cos(th),p=path(c),s=+$('sp').value,on=$('sw').checked;
+$('coil').setAttribute('points',p.slice(3,11).join(' '));
+dots.forEach((d,i)=>{let u=((i/N*total+off)%total+total)%total,k=0;while(k<len.length-1&&u>len[k])u-=len[k++];const f=u/len[k],a=p[k],b=p[k+1];
+const x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f;d.setAttribute('cx',x);d.setAttribute('cy',y);d.style.display=!on&&x>490&&y>330&&y<380?'none':''});
+const b=on?Math.min(1,s*Math.abs(c)/2):0;$('lit').setAttribute('opacity',b);$('glow').setAttribute('opacity',b*.6);
+rings.forEach((g,k)=>g.setAttribute('transform',`rotate(${at*(24-k*5)} 200 200)`));
+fd.forEach((d,i)=>{d.setAttribute('cx',free[i].x);d.setAttribute('cy',free[i].y)})};
+const tick=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;const s=+$('sp').value;
+th+=s*dt*1.6;if($('sw').checked)off+=s*1.6*Math.cos(th)*dt*70;
+if(!calm)at+=dt;
+if(!calm||push)for(const e of free){if(Math.random()<.04)e.a=Math.random()*6.28;e.x+=(Math.cos(e.a)*45+(push?75:0))*dt;e.y+=Math.sin(e.a)*45*dt;if(e.y<26||e.y>164){e.a=-e.a;e.y=Math.max(26,Math.min(164,e.y))}e.x=(e.x+700)%700}
+draw();requestAnimationFrame(tick)};
+const start=(d={})=>{if(calm)$('sp').value=0;if(d.sp!=null)$('sp').value=d.sp;if(d.sw!=null)$('sw').checked=d.sw;push=!!d.push;say();draw();requestAnimationFrame(t=>{last=t;tick(t)})};
+$('sp').addEventListener('input',say);$('sw').addEventListener('change',say);$('push').addEventListener('click',()=>{push=!push;say()});
+hot?.snapshot?.(()=>({sp:$('sp').value,sw:$('sw').checked,push}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script></body></html>

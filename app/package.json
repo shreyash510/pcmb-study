@@ -1,0 +1,13 @@
+{
+  "name": "study-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shows the study folders as a website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js", "wifi": "node server.js --wifi"
+  },
+  "dependencies": {
+    "marked": "^18.4.4"
+  }
+}
